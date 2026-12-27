@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LexiMeter</title>
+    <link rel="stylesheet" href="popup.css" />
+  <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <div class="brand">LexiMeter</div>
+        <div class="header-actions">
+          <button type="button" id="refreshBtn" class="ghost-btn" title="Re-read selection from active tab">Sync Selection</button>
+        </div>
+      </header>
+
+      <section class="vocab-row">
+        <label for="vocabSelect" class="field-label">Tokenizer Vocabulary</label>
+        <div class="vocab-controls">
+          <select id="vocabSelect" class="select">
+            <option value="o200k_base">o200k_base — GPT-4o, o1, o3 (Exact BPE)</option>
+            <option value="cl100k_base">cl100k_base — GPT-4, GPT-3.5 (Exact BPE)</option>
+            <option value="p50k_base">p50k_base — GPT-3 / Codex (Exact BPE)</option>
+            <option value="gemini_sp">Gemini SentencePiece (~256k est)</option>
+            <option value="claude_bpe">Claude BPE (~65k est)</option>
+            <option value="custom_ratio">Custom Chars/Token Ratio</option>
+          </select>
+          <input
+            id="customRatioInput"
+            type="number"
+            min="0.5"
+            max="20"
+            step="0.1"
+            value="4.0"
+            class="ratio-input hidden"
+            aria-label="Custom characters per token"
+          />
+        </div>
+      </section>
+
+      <section class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Characters</div>
+          <div class="metric-value" id="mChars">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">No Spaces</div>
+          <div class="metric-value" id="mNoSpaces">0</div>
+        </div>
+        <div class="metric-card metric-card--accent">
+          <div class="metric-label" id="mTokenLabel">Tokens (o200k)</div>
+          <div class="metric-value" id="mTokens">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Words</div>
+          <div class="metric-value" id="mWords">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Lines</div>
+          <div class="metric-value" id="mLines">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">UTF-8 Bytes</div>
+          <div class="metric-value" id="mBytes">0</div>
+        </div>
+      </section>
+
+      <section class="editor-section">
+        <div class="editor-head">
+          <label for="textInput" class="field-label">Selected or Pasted Text</label>
+          <span class="sub-stat" id="ratioStat">0.00 chars/tok</span>
+        </div>
+        <textarea
+          id="textInput"
+          class="textarea"
+          rows="4"
+          placeholder="Highlight text on any webpage, or paste text here to count characters and tokens..."
+        ></textarea>
+      </section>
+
+      <section class="tokens-preview" id="tokensSection">
+        <div class="editor-head">
+          <span class="field-label">Token Breakdown</span>
+          <span class="sub-stat" id="vocabSizeStat">Vocab: 200,019</span>
+        </div>
+        <div id="tokenChips" class="token-chips"></div>
+      </section>
+
+      <footer class="settings">
+        <label class="toggle-row">
+          <input type="checkbox" id="showHudToggle" checked />
+          <span>Show floating HUD on selection</span>
+        </label>
+        <div class="badge-row">
+          <label for="badgeSelect" class="sub-stat">Toolbar Badge</label>
+          <select id="badgeSelect" class="select-sm">
+            <option value="chars">Characters</option>
+            <option value="tokens">Tokens</option>
+            <option value="off">Off</option>
+          </select>
+        </div>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
