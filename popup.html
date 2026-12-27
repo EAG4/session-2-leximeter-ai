@@ -87,6 +87,53 @@
         <div id="tokenChips" class="token-chips"></div>
       </section>
 
+      <section class="ai-section" id="aiSection">
+        <div class="ai-head">
+          <div class="ai-title-wrap">
+            <span class="field-label">AI Insights</span>
+            <span id="backendStatus" class="status-pill status-pill--offline" title="Local FastAPI backend status">Offline</span>
+          </div>
+          <button type="button" id="analyseBtn" class="primary-btn" disabled>Analyse with AI</button>
+        </div>
+
+        <div id="aiStatusMsg" class="ai-status hidden" role="status"></div>
+        <div id="aiErrorBox" class="ai-error hidden" role="alert"></div>
+
+        <div id="aiProvisionalWrap" class="ai-provisional-wrap hidden">
+          <div class="ai-label-row">
+            <span id="aiProvisionalLabel" class="ai-badge ai-badge--pending">Generating — not yet validated</span>
+          </div>
+          <pre id="aiProvisionalText" class="ai-raw"></pre>
+        </div>
+
+        <div id="aiRetryWrap" class="ai-provisional-wrap ai-retry-wrap hidden">
+          <div class="ai-label-row">
+            <span id="aiRetryLabel" class="ai-badge ai-badge--retry">Response validation failed — correcting response</span>
+          </div>
+          <pre id="aiRetryText" class="ai-raw ai-raw--retry"></pre>
+        </div>
+
+        <div id="aiResultCard" class="ai-card hidden">
+          <div class="ai-card-meta">
+            <span id="aiLanguage" class="ai-meta-pill"></span>
+            <span id="aiContentType" class="ai-meta-pill"></span>
+          </div>
+          <p id="aiSummary" class="ai-summary"></p>
+          <div class="ai-block">
+            <div class="ai-block-title">Key Points</div>
+            <ul id="aiKeyPoints" class="ai-list"></ul>
+          </div>
+          <div class="ai-block">
+            <div class="ai-block-title">Key Terms</div>
+            <dl id="aiKeyTerms" class="ai-terms"></dl>
+          </div>
+          <div class="ai-tip">
+            <span class="ai-tip-label">Token Efficiency Tip</span>
+            <p id="aiEfficiencyTip" class="ai-tip-text"></p>
+          </div>
+        </div>
+      </section>
+
       <footer class="settings">
         <label class="toggle-row">
           <input type="checkbox" id="showHudToggle" checked />
