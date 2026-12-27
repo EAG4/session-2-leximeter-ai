@@ -1,0 +1,251 @@
+{
+  "run_id": "20261227_110823",
+  "timestamp_utc": "2026-12-27T11:08:23.821399+00:00",
+  "pricing_snapshot_date": "2026-12-27",
+  "pricing_rates_per_million_usd": {
+    "gemini-3.5-flash-lite": {
+      "input_per_million_usd": 0.3,
+      "output_per_million_usd": 2.5,
+      "effective_note": "Standard-tier reference rate as of 2026-12-27."
+    },
+    "gemini-3.8-flash": {
+      "input_per_million_usd": 0.75,
+      "output_per_million_usd": 3.75,
+      "effective_note": "Standard-tier reference rate as of 2026-12-27 (through 2026-12-31)."
+    }
+  },
+  "is_free_tier": true,
+  "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.8-flash"
+  ],
+  "cases": [
+    {
+      "case_id": "case_1_english_llm",
+      "title": "English Technical Explanation (LLMs & Tokenization)",
+      "rubric": "Pass if language is English, content_type reflects technical explanation, summary accurately describes LLM subword tokenization, key_points cover BPE/splitting and context/cost impact, key_terms accurately define relevant concepts, and token_efficiency_tip is actionable.",
+      "model": "gemini-3.5-flash-lite",
+      "thinking_setting": "thinking_level=LOW",
+      "schema_valid": true,
+      "first_attempt_valid": true,
+      "attempts": 1,
+      "ttft_ms": 957.5,
+      "total_latency_ms": 1561.03,
+      "input_tokens": 243,
+      "output_tokens": 265,
+      "thinking_tokens": null,
+      "estimated_standard_tier_cost_usd": 0.0007354,
+      "actual_free_tier_cost_usd": 0.0,
+      "task_success": null,
+      "error_code": null,
+      "error_message": null,
+      "output": {
+        "language": "English",
+        "content_type": "technical_explanation",
+        "summary": "An explanation of how Large Language Models process text by breaking it into subword tokens using algorithms like Byte Pair Encoding, and why token management impacts cost and performance.",
+        "key_points": [
+          "LLMs process text as subword tokens rather than raw characters or whole words.",
+          "Algorithms like Byte Pair Encoding (BPE) are used to split text into tokens.",
+          "Common words often equal one token, while rare words or URLs require multiple tokens.",
+          "Concise wording reduces latency and API costs because billing and context windows are token-based."
+        ],
+        "key_terms": [
+          {
+            "term": "Tokens",
+            "explanation": "Subword units that LLMs use to process and understand text."
+          },
+          {
+            "term": "Byte Pair Encoding",
+            "explanation": "An algorithm used to tokenize text by iteratively replacing the most common pairs of bytes or characters."
+          }
+        ],
+        "token_efficiency_tip": "Use common vocabulary and avoid overly fragmented URLs or rare symbols to minimize token consumption and reduce API costs."
+      }
+    },
+    {
+      "case_id": "case_2_hindi_tokenization",
+      "title": "Hindi Paragraph (Tokenization & Language Differences)",
+      "rubric": "Pass if language is Hindi, summary accurately explains that tokenization splits text and Hindi often requires more tokens than English due to Devanagari characters/matras, key_points capture language-dependent token counts, key_terms explain relevant terms accurately, and token_efficiency_tip is relevant.",
+      "model": "gemini-3.5-flash-lite",
+      "thinking_setting": "thinking_level=LOW",
+      "schema_valid": true,
+      "first_attempt_valid": true,
+      "attempts": 1,
+      "ttft_ms": 829.37,
+      "total_latency_ms": 1417.79,
+      "input_tokens": 252,
+      "output_tokens": 269,
+      "thinking_tokens": null,
+      "estimated_standard_tier_cost_usd": 0.0007481,
+      "actual_free_tier_cost_usd": 0.0,
+      "task_success": null,
+      "error_code": null,
+      "error_message": null,
+      "output": {
+        "language": "Hindi",
+        "content_type": "technical_explanation",
+        "summary": "टोकनाइज़ेशन वह प्रक्रिया है जिसमें पाठ को छोटे हिस्सों या टोकनों में विभाजित किया जाता है। देवनागरी लिपि और भारतीय भाषाओं को अंग्रेजी की तुलना में अधिक टोकन की आवश्यकता होती है क्योंकि इनके अक्षर और मात्राएं कई टुकड़ों में बंटते हैं।",
+        "key_points": [
+          "टोकनाइज़ेशन पाठ को छोटे टुकड़ों (टोकन) में बांटता है।",
+          "भाषा के आधार पर टोकनों की संख्या अलग-अलग होती है।",
+          "हिंदी जैसी भारतीय भाषाओं में देवनागरी लिपि के कारण अधिक टोकन लगते हैं।"
+        ],
+        "key_terms": [
+          {
+            "term": "टोकनाइज़ेशन",
+            "explanation": "पाठ को छोटे-छोटे हिस्सों या टोकन में विभाजित करने की प्रक्रिया।"
+          },
+          {
+            "term": "टोकन",
+            "explanation": "पाठ का वह छोटा हिस्सा जिसे भाषा मॉडल प्रोसेस करते हैं।"
+          },
+          {
+            "term": "देवनागरी लिपि",
+            "explanation": "हिंदी और कई अन्य भारतीय भाषाओं को लिखने के लिए प्रयुक्त लिपि।"
+          }
+        ],
+        "token_efficiency_tip": "भारतीय भाषाओं में प्रॉम्प्ट लिखते समय यह ध्यान रखें कि टोकन की खपत अंग्रेजी की तुलना में अधिक हो सकती है, इसलिए अनावश्यक शब्दों से बचें।"
+      }
+    },
+    {
+      "case_id": "case_3_python_even_filter",
+      "title": "Python Code Snippet (Filter Even Numbers)",
+      "rubric": "Pass if language is Python (or Python code), content_type reflects code, summary accurately explains filtering even integers from a list, key_points mention list comprehension and modulo check (n % 2 == 0), key_terms explain relevant Python concepts, and token_efficiency_tip is sensible for code prompts.",
+      "model": "gemini-3.5-flash-lite",
+      "thinking_setting": "thinking_level=LOW",
+      "schema_valid": true,
+      "first_attempt_valid": true,
+      "attempts": 1,
+      "ttft_ms": 807.45,
+      "total_latency_ms": 1313.57,
+      "input_tokens": 209,
+      "output_tokens": 214,
+      "thinking_tokens": null,
+      "estimated_standard_tier_cost_usd": 0.0005977,
+      "actual_free_tier_cost_usd": 0.0,
+      "task_success": null,
+      "error_code": null,
+      "error_message": null,
+      "output": {
+        "language": "Python",
+        "content_type": "code",
+        "summary": "A Python function that filters an input list of integers and returns a new list containing only the even numbers.",
+        "key_points": [
+          "The function accepts a list of integers as input.",
+          "It uses a list comprehension for concise filtering.",
+          "It checks for even numbers using the modulo operator."
+        ],
+        "key_terms": [
+          {
+            "term": "list comprehension",
+            "explanation": "A compact way to process all or part of the elements in a collection and return a list with the results."
+          },
+          {
+            "term": "modulo operator",
+            "explanation": "The '%' symbol which returns the remainder of division between two numbers."
+          }
+        ],
+        "token_efficiency_tip": "When sharing code snippets, omitting extensive boilerplate and focusing only on the core logic minimizes token consumption."
+      }
+    },
+    {
+      "case_id": "case_1_english_llm",
+      "title": "English Technical Explanation (LLMs & Tokenization)",
+      "rubric": "Pass if language is English, content_type reflects technical explanation, summary accurately describes LLM subword tokenization, key_points cover BPE/splitting and context/cost impact, key_terms accurately define relevant concepts, and token_efficiency_tip is actionable.",
+      "model": "gemini-3.8-flash",
+      "thinking_setting": "thinking_level=LOW",
+      "schema_valid": false,
+      "first_attempt_valid": false,
+      "attempts": 1,
+      "ttft_ms": null,
+      "total_latency_ms": 411890.32,
+      "input_tokens": null,
+      "output_tokens": null,
+      "thinking_tokens": null,
+      "estimated_standard_tier_cost_usd": null,
+      "actual_free_tier_cost_usd": 0.0,
+      "task_success": null,
+      "error_code": "GEMINI_API_ERROR",
+      "error_message": "Gemini API request failed (status 503).",
+      "output": null
+    },
+    {
+      "case_id": "case_2_hindi_tokenization",
+      "title": "Hindi Paragraph (Tokenization & Language Differences)",
+      "rubric": "Pass if language is Hindi, summary accurately explains that tokenization splits text and Hindi often requires more tokens than English due to Devanagari characters/matras, key_points capture language-dependent token counts, key_terms explain relevant terms accurately, and token_efficiency_tip is relevant.",
+      "model": "gemini-3.8-flash",
+      "thinking_setting": "thinking_level=LOW",
+      "schema_valid": false,
+      "first_attempt_valid": false,
+      "attempts": 1,
+      "ttft_ms": null,
+      "total_latency_ms": 40440.62,
+      "input_tokens": null,
+      "output_tokens": null,
+      "thinking_tokens": null,
+      "estimated_standard_tier_cost_usd": null,
+      "actual_free_tier_cost_usd": 0.0,
+      "task_success": null,
+      "error_code": "GEMINI_API_ERROR",
+      "error_message": "Gemini API request failed (status 503).",
+      "output": null
+    },
+    {
+      "case_id": "case_3_python_even_filter",
+      "title": "Python Code Snippet (Filter Even Numbers)",
+      "rubric": "Pass if language is Python (or Python code), content_type reflects code, summary accurately explains filtering even integers from a list, key_points mention list comprehension and modulo check (n % 2 == 0), key_terms explain relevant Python concepts, and token_efficiency_tip is sensible for code prompts.",
+      "model": "gemini-3.8-flash",
+      "thinking_setting": "thinking_level=LOW",
+      "schema_valid": false,
+      "first_attempt_valid": false,
+      "attempts": 1,
+      "ttft_ms": null,
+      "total_latency_ms": 13727.61,
+      "input_tokens": null,
+      "output_tokens": null,
+      "thinking_tokens": null,
+      "estimated_standard_tier_cost_usd": null,
+      "actual_free_tier_cost_usd": 0.0,
+      "task_success": null,
+      "error_code": "GEMINI_API_ERROR",
+      "error_message": "Gemini API request failed (status 503).",
+      "output": null
+    }
+  ],
+  "aggregates": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "thinking_setting": "thinking_level=LOW",
+      "total_cases": 3,
+      "schema_pass_count": 3,
+      "first_attempt_pass_count": 3,
+      "api_error_count": 0,
+      "total_attempts": 3,
+      "avg_ttft_ms": 864.77,
+      "avg_total_latency_ms": 1430.8,
+      "total_input_tokens": 704,
+      "total_output_tokens": 748,
+      "total_thinking_tokens": null,
+      "total_estimated_standard_tier_cost_usd": 0.0020812,
+      "total_actual_free_tier_cost_usd": 0.0
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "thinking_setting": "thinking_level=LOW",
+      "total_cases": 3,
+      "schema_pass_count": 0,
+      "first_attempt_pass_count": 0,
+      "api_error_count": 3,
+      "total_attempts": 3,
+      "avg_ttft_ms": null,
+      "avg_total_latency_ms": 155352.85,
+      "total_input_tokens": null,
+      "total_output_tokens": null,
+      "total_thinking_tokens": null,
+      "total_estimated_standard_tier_cost_usd": null,
+      "total_actual_free_tier_cost_usd": 0.0
+    }
+  ],
+  "json_report_path": "/Users/pratikjain/Documents/EAG4/S2/LeximeterAI/backend/results/benchmark_20261227_110823.json",
+  "markdown_report_path": "/Users/pratikjain/Documents/EAG4/S2/LeximeterAI/backend/results/benchmark_20261227_110823.md"
+}
